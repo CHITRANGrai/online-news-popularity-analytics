@@ -1,0 +1,45 @@
+table fact_articles
+
+	column article_id
+		dataType: int64
+		sourceColumn: article_id
+
+	column channel
+		dataType: string
+		sourceColumn: channel
+
+	column day_type
+		dataType: string
+		sourceColumn: day_type
+
+	column n_tokens_title
+		dataType: double
+		sourceColumn: n_tokens_title
+
+	column n_tokens_content
+		dataType: double
+		sourceColumn: n_tokens_content
+
+	column num_videos
+		dataType: double
+		sourceColumn: num_videos
+
+	column shares
+		dataType: int64
+		sourceColumn: shares
+
+	column popular
+		dataType: int64
+		sourceColumn: popular
+
+	partition fact_articles = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\\Users\\angry\\Downloads\\analytics-portfolio\\online-news-popularity-analytics\\powerbi\\csv\\fact_articles.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+			in
+				Promoted
+
+	measure Articles = COUNTROWS(fact_articles)
+	measure Popular Rate = DIVIDE(CALCULATE(COUNTROWS(fact_articles), fact_articles[popular] = 1), COUNTROWS(fact_articles))

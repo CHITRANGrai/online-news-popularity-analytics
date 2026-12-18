@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Article details · Chitrang</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Article details</h1>
+      <p class="sub">Search, sort and export the filtered articles.</p>
+    </div>
+    <nav>
+      <a href="index.html">Executive</a>
+      <a href="drill.html">Drill-down</a>
+      <a class="active" href="details.html">Details</a>
+      <button id="theme" type="button">Dark mode</button>
+    </nav>
+  </header>
+  <main>
+    <div id="loading" class="loading">Loading articles…</div>
+    <div id="app" hidden>
+      <section class="filters">
+        <label>Channel<select id="channel"></select></label>
+        <label>Day<select id="day"></select></label>
+        <label>Videos<select id="video"><option>All</option><option>Has video</option><option>No video</option></select></label>
+        <label>Search<input id="search" type="search" placeholder="Channel or article id"></label>
+      </section>
+      <p><button id="export" type="button">Export CSV</button> <span id="count"></span></p>
+      <div class="card" style="overflow:auto">
+        <table>
+          <thead><tr>
+            <th data-key="article_id">Article</th><th data-key="channel">Channel</th><th data-key="day_type">Day</th>
+            <th data-key="n_tokens_title">Title words</th><th data-key="num_videos">Videos</th><th data-key="shares">Shares</th><th data-key="popular">Popular</th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+  <footer>Built by Chitrang · <a href="https://github.com/CHITRANGrai/online-news-popularity-analytics">GitHub</a></footer>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# News measures
+# Author: Chitrang
+
+Articles = COUNTROWS ( fact_articles )
+Shares = SUM ( fact_articles[shares] )
+Median Shares = MEDIAN ( fact_articles[shares] )
+Popular Articles = CALCULATE ( [Articles], fact_articles[popular] = 1 )
+Popular Rate = DIVIDE ( [Popular Articles], [Articles] )
+Weekend Articles = CALCULATE ( [Articles], fact_articles[day_type] = "weekend" )
+Weekend Popular Rate = CALCULATE ( [Popular Rate], fact_articles[day_type] = "weekend" )
+Weekday Popular Rate = CALCULATE ( [Popular Rate], fact_articles[day_type] = "weekday" )
+Weekend Lift = [Weekend Popular Rate] - [Weekday Popular Rate]
+Average Title Words = AVERAGE ( fact_articles[n_tokens_title] )
+Average Content Words = AVERAGE ( fact_articles[n_tokens_content] )
+Share of Articles = DIVIDE ( [Articles], CALCULATE ( [Articles], ALLSELECTED ( fact_articles ) ) )
+Channel Rank = RANKX ( ALLSELECTED ( dim_channel ), [Median Shares], , DESC, DENSE )

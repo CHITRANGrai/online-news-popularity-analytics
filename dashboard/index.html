@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online news popularity · Chitrang</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Online news popularity</h1>
+      <p class="sub">Which Mashable articles clear 1,400 shares. The file has no publication date.</p>
+    </div>
+    <nav>
+      <a class="active" href="index.html">Executive</a>
+      <a href="drill.html">Drill-down</a>
+      <a href="details.html">Details</a>
+      <button id="theme" type="button">Dark mode</button>
+    </nav>
+  </header>
+  <main>
+    <div id="loading" class="loading">Loading articles…</div>
+    <div id="app" hidden>
+      <section class="filters">
+        <label>Channel<select id="channel"></select></label>
+        <label>Day<select id="day"></select></label>
+        <label>Videos<select id="video"><option>All</option><option>Has video</option><option>No video</option></select></label>
+      </section>
+      <div id="chip" class="chip" hidden></div>
+      <section class="kpis" id="kpis"></section>
+      <section class="grid">
+        <div class="card"><div id="channelChart" class="chart"></div></div>
+        <div class="card"><div id="dayChart" class="chart"></div></div>
+      </section>
+      <section class="grid">
+        <div class="card"><div id="videoChart" class="chart"></div></div>
+        <div class="card insights" id="insights"></div>
+      </section>
+    </div>
+  </main>
+  <footer>Built by Chitrang · <a href="https://github.com/CHITRANGrai/online-news-popularity-analytics">GitHub</a></footer>
+  <script src="app.js"></script>
+</body>
+</html>

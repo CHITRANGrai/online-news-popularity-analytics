@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>News drill-down · Chitrang</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Drill-down</h1>
+      <p class="sub">Popular rate by channel, and median shares by title length.</p>
+    </div>
+    <nav>
+      <a href="index.html">Executive</a>
+      <a class="active" href="drill.html">Drill-down</a>
+      <a href="details.html">Details</a>
+      <button id="theme" type="button">Dark mode</button>
+    </nav>
+  </header>
+  <main>
+    <div id="loading" class="loading">Loading articles…</div>
+    <div id="app" hidden>
+      <section class="filters">
+        <label>Channel<select id="channel"></select></label>
+        <label>Day<select id="day"></select></label>
+        <label>Videos<select id="video"><option>All</option><option>Has video</option><option>No video</option></select></label>
+      </section>
+      <div id="chip" class="chip" hidden></div>
+      <section class="grid">
+        <div class="card"><div id="rateChart" class="chart"></div></div>
+        <div class="card"><div id="titleChart" class="chart"></div></div>
+      </section>
+    </div>
+  </main>
+  <footer>Built by Chitrang · <a href="https://github.com/CHITRANGrai/online-news-popularity-analytics">GitHub</a></footer>
+  <script src="app.js"></script>
+</body>
+</html>

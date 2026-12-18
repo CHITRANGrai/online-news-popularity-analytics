@@ -1,0 +1,7 @@
+relationship channel
+	fromColumn: fact_articles.channel
+	toColumn: dim_channel.channel
+
+relationship day
+	fromColumn: fact_articles.day_type
+	toColumn: dim_day.day_type

@@ -1,0 +1,58 @@
+{
+  "rows": 39644,
+  "median_shares": 1400.0,
+  "mean_shares": 3395.3801836343455,
+  "popular_rate": 0.5335990313792756,
+  "popular_articles": 21154,
+  "weekend_articles": 5190,
+  "weekday_articles": 34454,
+  "weekend_median": 1900.0,
+  "weekday_median": 1400.0,
+  "weekend_popular": 0.7146435452793835,
+  "weekday_popular": 0.5063272769489754,
+  "socmed_median": 2100.0,
+  "world_median": 1100.0,
+  "video_median": 1500.0,
+  "no_video_median": 1400.0,
+  "timedelta_min": 8.0,
+  "timedelta_max": 731.0,
+  "model_auc": 0.6802600658484856,
+  "model_holdout_rows": 9911,
+  "channels": {
+    "Business": {
+      "articles": 6258,
+      "median_shares": 1400.0,
+      "popular_rate": 0.5292
+    },
+    "Entertainment": {
+      "articles": 7057,
+      "median_shares": 1200.0,
+      "popular_rate": 0.4112
+    },
+    "Lifestyle": {
+      "articles": 2099,
+      "median_shares": 1700.0,
+      "popular_rate": 0.6112
+    },
+    "Other": {
+      "articles": 6134,
+      "median_shares": 1900.0,
+      "popular_rate": 0.642
+    },
+    "Social Media": {
+      "articles": 2323,
+      "median_shares": 2100.0,
+      "popular_rate": 0.7576
+    },
+    "Tech": {
+      "articles": 7346,
+      "median_shares": 1700.0,
+      "popular_rate": 0.6412
+    },
+    "World": {
+      "articles": 8427,
+      "median_shares": 1100.0,
+      "popular_rate": 0.3855
+    }
+  }
+}

@@ -1,0 +1,18 @@
+table dim_day
+
+	column day_key
+		dataType: int64
+		sourceColumn: day_key
+
+	column day_type
+		dataType: string
+		sourceColumn: day_type
+
+	partition dim_day = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\\Users\\angry\\Downloads\\analytics-portfolio\\online-news-popularity-analytics\\powerbi\\csv\\dim_day.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+			in
+				Promoted

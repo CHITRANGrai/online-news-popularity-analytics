@@ -1,0 +1,14 @@
+{
+  "name": "Chitrang News",
+  "dataColors": [
+    "#1E3A5F",
+    "#C2410C",
+    "#0F6E56",
+    "#7A1F2B",
+    "#B45309",
+    "#334155"
+  ],
+  "background": "#F4F7FB",
+  "foreground": "#142033",
+  "tableAccent": "#1E3A5F"
+}
