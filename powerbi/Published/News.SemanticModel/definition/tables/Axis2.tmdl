@@ -1,0 +1,18 @@
+table 'Axis2'
+	lineageTag: 47da039a-17f4-52dd-9511-53dec7c51339
+
+	column 'Day type'
+		dataType: string
+		lineageTag: 0726c54f-c250-57f3-ac17-7638e763bdc5
+		summarizeBy: none
+		sourceColumn: Day type
+
+	partition 'Axis2' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\angry\Downloads\analytics-portfolio\online-news-popularity-analytics\powerbi\Published\csv\Axis2.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"Day type", type text}}, "en-US")
+			in
+				Typed

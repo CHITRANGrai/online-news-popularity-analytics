@@ -1,0 +1,18 @@
+table 'Axis1'
+	lineageTag: d073e653-5bd8-583a-9144-01a4fa94e9d3
+
+	column 'Section'
+		dataType: string
+		lineageTag: c5047654-4c84-5e5e-ae98-5977a258207e
+		summarizeBy: none
+		sourceColumn: Section
+
+	partition 'Axis1' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\angry\Downloads\analytics-portfolio\online-news-popularity-analytics\powerbi\Published\csv\Axis1.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"Section", type text}}, "en-US")
+			in
+				Typed

@@ -1,0 +1,11 @@
+relationship c5dc3edf-88d7-56f2-84b3-5e25de44646c
+	fromColumn: Activity.'Section'
+	toColumn: Axis1.'Section'
+
+relationship 2a93d31c-525c-5a3d-92ce-1ec07d04c355
+	fromColumn: Activity.'Day type'
+	toColumn: Axis2.'Day type'
+
+relationship 063eec74-40c2-5fa2-88c8-5a18b229f31f
+	fromColumn: Activity.'Video status'
+	toColumn: Axis3.'Video status'

@@ -1,0 +1,114 @@
+table 'Activity'
+	lineageTag: 733922d4-aa13-54d7-823d-fe9acb7c6cda
+
+	measure 'Popular rate' = AVERAGE(Activity[Hit flag])
+		formatString: 0.00%
+		lineageTag: 141fb586-dac1-5e82-bf87-039d36a0c22c
+
+	measure 'Articles' = COUNTROWS(Activity)
+		formatString: #,0
+		lineageTag: ad7209b5-c156-503e-a7d3-015c2f02ae34
+
+	measure 'Median shares' = MEDIAN(Activity[Share count])
+		formatString: #,0
+		lineageTag: 79f9788c-8c50-5b95-b050-0ba98a618428
+
+	measure 'Popular articles' = SUM(Activity[Hit flag])
+		formatString: #,0
+		lineageTag: d2282f10-704b-5608-aec7-f9529db4f80e
+
+	measure 'Total shares' = SUM(Activity[Share count])
+		formatString: #,0
+		lineageTag: 1cb963b8-0fc4-5e04-8aff-492ab3b8d9db
+
+	measure 'Average shares' = AVERAGE(Activity[Share count])
+		formatString: #,0.00
+		lineageTag: c8936244-a9c6-5e66-b763-cad098418d05
+
+	measure 'Total videos' = SUM(Activity[Videos])
+		formatString: #,0
+		lineageTag: f95d8f48-11a1-53c4-9a40-74bba150e28d
+
+	measure 'Videos per article' = AVERAGE(Activity[Videos])
+		formatString: #,0.00
+		lineageTag: 2a39f8b6-3fcd-5a91-b955-1b53c69ae174
+
+	measure 'Mean headline words' = AVERAGE(Activity[Title words])
+		formatString: #,0.00
+		lineageTag: 7464c191-c9d3-5ece-94f4-997d581aa723
+
+	measure 'Mean body words' = AVERAGE(Activity[Body words])
+		formatString: #,0.00
+		lineageTag: d967f8a6-e98c-586c-a334-19ca2f00475a
+
+	measure 'Peak shares' = MAX(Activity[Share count])
+		formatString: #,0
+		lineageTag: 0dfad750-2bcc-586f-8629-2e2bda9d31be
+
+	measure 'Section count' = DISTINCTCOUNT(Activity[Section])
+		formatString: #,0
+		lineageTag: b5bb26da-69c8-5727-86b2-e78ffaa48370
+
+	column 'Article'
+		dataType: int64
+		lineageTag: b2731e19-dbd6-5f66-b466-f59a23b7c4af
+		summarizeBy: none
+		sourceColumn: Article
+
+	column 'Section'
+		dataType: string
+		lineageTag: b0b9c814-a00b-505c-98c7-6e8c616c42ec
+		summarizeBy: none
+		sourceColumn: Section
+
+	column 'Day type'
+		dataType: string
+		lineageTag: e57a7041-3319-5701-92ca-22d7358b89d8
+		summarizeBy: none
+		sourceColumn: Day type
+
+	column 'Video status'
+		dataType: string
+		lineageTag: 873662d0-79ac-541f-855a-bc9ce1144802
+		summarizeBy: none
+		sourceColumn: Video status
+
+	column 'Title words'
+		dataType: double
+		lineageTag: d7e9e597-92c5-5841-b819-34dc9b7821ae
+		summarizeBy: none
+		sourceColumn: Title words
+
+	column 'Body words'
+		dataType: double
+		lineageTag: ee9c3a31-9b50-59f0-b303-8e88bbfd937d
+		summarizeBy: none
+		sourceColumn: Body words
+
+	column 'Videos'
+		dataType: double
+		lineageTag: 8eea3bfe-2ec1-5680-8411-aecbfa39890b
+		summarizeBy: none
+		sourceColumn: Videos
+
+	column 'Share count'
+		dataType: int64
+		lineageTag: 236d195e-1fc5-5957-9fb1-0ed463b19723
+		summarizeBy: none
+		sourceColumn: Share count
+
+	column 'Hit flag'
+		dataType: int64
+		lineageTag: 1eec56f4-0c4e-5a69-bda7-08c9b77ae4aa
+		summarizeBy: none
+		sourceColumn: Hit flag
+
+	partition 'Activity' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\angry\Downloads\analytics-portfolio\online-news-popularity-analytics\powerbi\Published\csv\Activity.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"Article", Int64.Type}, {"Section", type text}, {"Day type", type text}, {"Video status", type text}, {"Title words", type number}, {"Body words", type number}, {"Videos", type number}, {"Share count", Int64.Type}, {"Hit flag", Int64.Type}}, "en-US")
+			in
+				Typed
